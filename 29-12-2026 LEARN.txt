@@ -1,0 +1,223 @@
+day 15
+
+Wrapper class
+
+// Online Java Compiler (Editor)
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int a=5;
+        String s1="15";
+         Integer a2=new Integer(a1);
+        Integer a1=new Integer(a);
+        System.out.println(a2+""+a1);
+    }
+}
+
+op:
+
+ERROR!
+Main.java:8: error: cannot find symbol
+         Integer a2=new Integer(a1);
+                                ^
+  symbol:   variable a1
+  location: class Main
+Main.java:9: warning: [removal] Integer(int) in Integer has been deprecated and marked for removal
+        Integer a1=new Integer(a);
+                   ^
+1 error
+1 warning
+
+2.program:
+
+
+// Online Java Compiler (Editor)
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        Integer a=10;
+        int a1=a.int Value();
+        System.out.println(a1.getClass().getSimpleName());
+    }
+}
+
+3.program
+
+// Online Java Compiler (Editor)
+// Write and run Java online using this editor.
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int a=100;
+        String s1=Integer.toString(a);
+        System.out.println(s1.getClass.getSimpleName());
+    }
+}
+
+
+4.program
+
+// Online Java Compiler (Editor)
+// Write and run Java online using this editor.
+
+class Parse {
+    public static void main(String args[]) {
+        int n=arr.length;
+        int sum=0;
+        for(int i=0;i<n.length;i++){
+        sum=sum+Integer.parseInt(arg[i]);
+        }
+        System.out.println(sum);
+    }
+}
+
+5.program
+
+// Online Java Compiler (Editor)
+// Write and run Java online using this editor.
+
+class Parse {
+    public static void main(String args[]) {
+        String s1="123";
+        Integer i=Integer.valueOf(s1);
+        System.out.println(i);
+    }
+}
+
+op:
+
+123
+
+
+package creation
+
+
+package College;
+public class Student {
+    int r;
+        String n;
+        double a;
+}
+    public Student(int roll,String name,double avg){
+        r=roll;
+        n=name;
+        a=avg;
+    }
+        public void print(){
+            System.out.println("Student Roll no:"+r);
+            System.out.println("Student Name:"+r);
+            System.out.println("Student Average:"+avg);
+        }
+    }
+
+import College.*;
+class Stud {
+    public static void main(String[] args) {
+        Student s1=new Student(101."Sabari",95.5);
+        s1.print();
+        
+    }
+}
+
+chat server.java
+
+import java.net.*;
+import java.io.*;
+
+class chatServer {
+    public static void main(String args[]) throws Exception {
+
+        ServerSocket ss = new ServerSocket(1711);
+        System.out.println("Server is waiting for client...");
+
+        Socket s = ss.accept();
+        System.out.println("Client connected!");
+
+        BufferedReader din = new BufferedReader(
+            new InputStreamReader(s.getInputStream()));
+
+        BufferedReader uin = new BufferedReader(
+            new InputStreamReader(System.in));
+
+        PrintWriter p = new PrintWriter(
+            s.getOutputStream(), true);
+
+        String str, str1;
+
+        while (true) {
+
+            str = din.readLine();
+
+            if (str == null || str.equalsIgnoreCase("end")) {
+                System.out.println("Client disconnected");
+                break;
+            }
+
+            System.out.println("Message from Client: " + str);
+
+            System.out.print("Enter the message: ");
+            str1 = uin.readLine();
+
+            p.println(str1);
+
+            if (str1.equalsIgnoreCase("end")) {
+                break;
+            }
+        }
+
+        s.close();
+        ss.close();
+    }
+}
+chat client.java
+
+
+
+import java.net.*;
+import java.io.*;
+
+class chatClient {
+    public static void main(String args[]) throws Exception {
+
+        InetAddress i = InetAddress.getLocalHost();
+
+        Socket s = new Socket(i, 1711);
+
+        BufferedReader dis = new BufferedReader(
+            new InputStreamReader(s.getInputStream()));
+
+        BufferedReader uin = new BufferedReader(
+            new InputStreamReader(System.in));
+
+        PrintWriter p = new PrintWriter(
+            s.getOutputStream(), true);
+
+        String str, msg;
+
+        while (true) {
+
+            System.out.print("Enter the message: ");
+            str = uin.readLine();
+
+            p.println(str);
+
+            if (str.equalsIgnoreCase("end")) {
+                break;
+            }
+
+            msg = dis.readLine();
+
+            if (msg == null || msg.equalsIgnoreCase("end")) {
+                System.out.println("Server disconnected");
+                break;
+            }
+
+            System.out.println("Message from Server: " + msg);
+        }
+
+        s.close();
+    }
+}
